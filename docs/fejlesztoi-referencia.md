@@ -308,6 +308,24 @@ mennyiséget, így egy WooCommerce-ben törölt visszatérítés mennyisége új
 lezárul, és a rendelés már `refunded`, a `use_wc_statuses` szinkron nem írja át
 `wc-withdrawal-closed`-ra.
 
+## Visszatérítési állapot és automatikus lezárás (1.3.0)
+
+A `Domain\RefundState` (unit-tesztelt) dönti el az ügy visszatérítési állapotát (`full` /
+`partial` / `none`): `full`, ha a rendelés teljes összege vissza van térítve, vagy minden
+elállással érintett, nem kizárt tétel legalább az elállt mennyiségben vissza van térítve. A
+mennyiségbe a `_lw_elallas_case_id` nélküli (WooCommerce-ben, fizetési szolgáltatónál indított)
+és az erre az ügyre címkézett visszatérítések számítanak, a rendelés más ügyére címkézettek nem.
+A `Woo\CaseRefundStatus` adja hozzá a rendelés adatait; az ügylista Visszatérítés oszlopa és az
+automatikus lezárás is ezt használja.
+
+A `Woo\RefundAutoClose` a `woocommerce_order_refunded` akcióra fut (a `wc_create_refund()`
+végén, a rendelés mentése után), ha az `auto_close_on_refund` opció be van kapcsolva: a rendelés
+minden ügyét lezárja, amely `full` és `RefundState::is_closable_status()` (visszaigazolt /
+elfogadott / későbbi, nem lezárt). A lezárás `CaseService::change_status()`-szal, `null`
+actorral (rendszer-esemény) történik. A `RefundCreator` a saját visszatérítése alatt
+felfüggeszti a figyelőt, és a címke + `refund_recorded` esemény után maga hívja meg, így a napló
+sorrendje visszatérítés → lezárás, és a lezárás egyszer kerül be.
+
 ## Dokumentum-letöltés
 
 A PDF a `wp-content/uploads/elallas-docs/` védett könyvtárba kerül (`.htaccess` deny-all),
@@ -315,6 +333,18 @@ nem kitalálható fájlnévvel. Letöltés token-védett: `?elallas_doc=<id>&tok
 token **dokumentumonkénti, véletlen, visszavonható** (nem az ID-ből származtatott), vagy
 `manage_woocommerce` joggal. A vásárló a Fiókom oldalról a saját nyilatkozatát töltheti le ezen
 a tokenes linken (`DocumentService::download_url()`).
+
+A fájlútvonal-ellenőrzés (a védett könyvtáron belül van-e) a `Pdf\DocumentFiles`-ban, a
+küldés a `Pdf\FileStreamer`-ben van; a tokenes letöltés, a tömeges letöltés és az admin
+értesítő csatolmánya is ezeket használja. Az ügy legújabb, létező nyilatkozatát a
+`DocumentFiles::latest_statement_path()` adja (sosem generál). Az admin értesítő
+(`email_admin_attach_pdf`) a `ensure_statement_path()`-ot hívja: ha az ügynek még nincs
+dokumentuma, egyszer generál. A vásárlói visszaigazolás az `on_confirmed()`-ben az admin
+értesítő előtt fut, így normál esetben az admin a már elkészült PDF-et kapja.
+
+Tömeges letöltés: a `download_statements` tömeges műveletet a `BulkStatementDownload` az
+ügyoldal `load-{hook}` akcióján kezeli (még kimenet előtt), `bulk-cases` nonce-szal és
+`manage_woocommerce` joggal. A ZIP a `get_temp_dir()`-ben készül, küldés után törlődik.
 
 ## Hivatalos fájlok és épség
 

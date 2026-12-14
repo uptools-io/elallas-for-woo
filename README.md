@@ -16,12 +16,14 @@ A funkció a **Directive (EU) 2023/2673** irányelv (amely a 2011/83/EU fogyaszt
 - **Vendégbarát azonosítás** — fiók nélkül is működik. Belépett vásárlónál az e-mail előre kitöltött, és a saját jogosult rendelései gyorsválasztóból választhatók; a rendelésszám mindig kézzel is megadható, így egy vendégként, más e-mail címmel leadott rendelés is azonosítható. A `?order=ID` paraméterrel megnyitott űrlap előválasztja az adott rendelést. Belépett vásárló nem műveletezhet másik fiók rendelésével.
 - **Önkiszolgálás a Fiókom oldalon** — a vásárló látja a korábbi elállási ügyeit, és token-védett linken letöltheti a saját elállási nyilatkozat PDF-jét.
 - **Kétlépcsős folyamat** — a nyilatkozat kitöltése az elektronikus felületen, majd külön `Elállás megerősítése` lépés, kifejezett adat/szándék/hozzájárulás pipákkal. Opcionális visszatérítési **bankszámla / IBAN** (titkosítva tárolva) és szabad szöveges megjegyzés.
-- **Tartós adathordozós e-mail** — automatikus visszaigazolás az elállás adataival és a pontos beérkezési időponttal, opcionális PDF-csatolmánnyal és a vásárlói e-mailhez fűzhető szerkeszthető extra szöveggel.
+- **Tartós adathordozós e-mail** — automatikus visszaigazolás az elállás adataival és a pontos beérkezési időponttal, opcionális PDF-csatolmánnyal és a vásárlói e-mailhez fűzhető szerkeszthető extra szöveggel. Az elállási nyilatkozat PDF-je kérésre az admin értesítőhöz is csatolható.
 - **Teljes / részleges / tételenkénti / mennyiségenkénti elállás.**
 - **Határidő-jelölés, sosem blokkol** — a 14 napos ablakot kiszámolja és jelöli (határidőn belül / lejárt / nem megállapítható); a végső döntés a kereskedőé.
 - **Rendelés-pillanatkép** — a nevek, SKU-k, mennyiségek és összegek a beküldés pillanatában rögzülnek, így az ügy a termék/ár későbbi változása után is rekonstruálható.
 - **Audit log** — append-only eseménynapló (ki, mikor, mit).
 - **Ügykezelő admin** — szűrhető ügylista és részletes ügynézet (összefoglaló a visszatérítési bankszámlával, nyilatkozat, rendelés-pillanatkép, audit log, admin döntés, dokumentumok) a WooCommerce alatt.
+- **Ügylista egy pillantással** — fizetési mód és visszatérítési állapot oszlop (visszatérítve / részben / nincs visszatérítve, az ügy tételei alapján), valamint a kijelölt ügyek nyilatkozatainak tömeges letöltése (egy ügynél PDF, többnél ZIP).
+- **Automatikus lezárás visszatérítéskor (kapcsolható)** — a teljesen visszatérített ügy magától lezárul, akár a WooCommerce-ben, akár a fizetési szolgáltatónál, akár az ügy oldaláról történt a visszatérítés.
 - **Visszatérítés rögzítése a WooCommerce-ben** — az ügy oldaláról egy kattintással: tételenkénti mennyiség és készlet-visszatöltés, szállítási díj teljes elállásnál előtöltve; a rendelésen megjelenik a visszatérítés (teljesnél „Visszatérítve”), pénzmozgás nélkül.
 - **CSV export** és **PDF elállási nyilatkozat** (dompdf, SHA-256 hash, védett, token-védett letöltés).
 - **Semleges azonosítás** — hibás rendelésszám vagy e-mail ugyanazt a semleges üzenetet adja, megakadályozva a próbálgatást.

@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.3.0] - 2026-12-14
+
+### Added
+- Bulk action "Download statements (PDF / ZIP)" in the cases list: one selected case downloads as its PDF, several as a ZIP of each case's newest statement. Cases without a statement are listed in a text file inside the ZIP; with no statement at all, or when the server lacks the PHP ZipArchive extension, the list shows an error notice.
+- "Payment method" column in the cases list (the order's payment method).
+- "Refund" column in the cases list: Refunded, Partially refunded or Not refunded, judged on the case's own items. A case counts as refunded when every withdrawn (non-excepted) item is refunded in full quantity or the whole order is refunded; refunds made in WooCommerce or by the payment provider count, refunds recorded for another case of the same order do not.
+- Optional setting on the E-mails tab: attach the withdrawal statement PDF to the admin notification (off by default, needs PDF generation on). It attaches the statement already generated for the case and generates one only if the case has none yet.
+- Optional setting on the General tab: close the case automatically on refund (off by default). When a refund made in WooCommerce, by the payment provider (e.g. a card refund) or from the case page leaves the case fully refunded, a confirmed or accepted, still open case is closed and the close is logged as a system event.
+- English, Czech, Romanian and Slovak translations for the new strings.
+
 ## [1.2.1] - 2026-10-24
 
 ### Fixed

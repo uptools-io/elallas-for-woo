@@ -4,7 +4,7 @@ Tags: woocommerce, withdrawal, refund, gdpr, compliance
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.2.1
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 8.0
@@ -29,12 +29,14 @@ The function implements the requirements introduced by **Directive (EU) 2023/267
 * **Guest-friendly identification** — works without an account. Logged-in customers get their email pre-filled and a quick-pick of their own eligible orders; the order number can always be typed in manually, so a guest order placed with a different email can be identified too. Opening the form from an order (?order=ID) pre-selects it, and a logged-in customer cannot act on another account's order.
 * **Self-service in My Account** — customers see their previous withdrawal cases and can download their own withdrawal-statement PDF via a token-gated link.
 * **Two-step flow** — the consumer fills the declaration on the electronic interface, then finalises it with a separate **"Elállás megerősítése"** confirmation button, with explicit data/intent/consent checkboxes. An optional refund bank account / IBAN (stored encrypted) and a free-text note can be added.
-* **Durable-medium email** — an automatic acknowledgement email containing the withdrawal data and the exact date/time of receipt, plus an optional PDF attachment and editable extra text appended to the customer email.
+* **Durable-medium email** — an automatic acknowledgement email containing the withdrawal data and the exact date/time of receipt, plus an optional PDF attachment and editable extra text appended to the customer email. The withdrawal statement PDF can optionally be attached to the admin notification too.
 * **Full or partial withdrawal** — per order, per line item and per quantity.
 * **Deadline flagging, never blocking** — the 14-day window is calculated and flagged (within / expired / unknown) but never auto-rejected, so the merchant keeps the final decision on edge cases and extended deadlines.
 * **Order snapshot** — product names, SKUs, quantities and totals are stored at submission time, so a case stays reconstructable even if the product or price changes later.
 * **Audit log** — every event (who, when, what) is recorded in an append-only events table.
 * **Case management admin** — a filterable case list and a detailed case view (summary incl. the refund bank account, customer declaration, order snapshot, audit log, admin decision, documents) under WooCommerce.
+* **Case list at a glance** — payment method and refund state (refunded / partially / not refunded, judged on the case's items) columns, and a bulk download of the selected cases' withdrawal statements (one PDF, or a ZIP for several cases).
+* **Automatic closing on refund (optional)** — a fully refunded case closes itself, whether the refund was made in WooCommerce, by the payment provider or from the case page.
 * **Record refund in WooCommerce** — one click from the case: per-line quantity and restock, shipping prefilled on full withdrawal; the refund appears on the order ("Refunded" when full), without moving money.
 * **CSV export** — export the cases matching your current filters.
 * **PDF withdrawal statement** — generated via dompdf with an SHA-256 file hash and an unguessable filename, stored in a protected directory and served through a token-gated download (direct URL access blocked). HTML fallback available.
@@ -135,6 +137,14 @@ Yes. The declaration, confirmation and other texts are editable in the Legal and
 6. Onboarding wizard
 
 == Changelog ==
+
+= 1.3.0 =
+* New: bulk action "Download statements (PDF / ZIP)" in the cases list: one selected case downloads as its PDF, several as a ZIP of each case's newest statement. Cases without a statement are listed in a text file inside the ZIP; with no statement at all, or when the server lacks the PHP ZipArchive extension, the list shows an error notice.
+* New: "Payment method" column in the cases list (the order's payment method).
+* New: "Refund" column in the cases list: Refunded, Partially refunded or Not refunded, judged on the case's own items. A case counts as refunded when every withdrawn (non-excepted) item is refunded in full quantity or the whole order is refunded; refunds made in WooCommerce or by the payment provider count, refunds recorded for another case of the same order do not.
+* New: optional setting on the E-mails tab: attach the withdrawal statement PDF to the admin notification (off by default, needs PDF generation on). It attaches the statement already generated for the case and generates one only if the case has none yet.
+* New: optional setting on the General tab: close the case automatically on refund (off by default). When a refund made in WooCommerce, by the payment provider (e.g. a card refund) or from the case page leaves the case fully refunded, a confirmed or accepted, still open case is closed and the close is logged as a system event.
+* New: English, Czech, Romanian and Slovak translations for the new strings.
 
 = 1.2.1 =
 * Fix: Stricter validation when confirming a withdrawal case.

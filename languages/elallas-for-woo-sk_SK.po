@@ -4,30 +4,30 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Elállás for WooCommerce 1.0.13\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/elallas-for-woo\n"
-"POT-Creation-Date: 2026-09-30T13:22:38+00:00\n"
-"PO-Revision-Date: 2026-07-15 16:09+0000\n"
+"POT-Creation-Date: 2026-12-14T12:27:41+00:00\n"
+"PO-Revision-Date: 2026-12-14 12:00+0100\n"
 "Last-Translator: uptools.io <hello@uptools.io>\n"
 "Language-Team: Slovak <sk_SK@li.org>\n"
 "Language: sk_SK\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: WP-CLI 2.11.0\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "X-Domain: elallas-for-woo\n"
+"X-Generator: WP-CLI 2.11.0\n"
 
 #. Plugin Name of the plugin
-#: elallas-for-woo.php
+#: elallas-for-woo.php:3
 msgid "Elállás for WooCommerce"
 msgstr "Elállás for WooCommerce"
 
 #. Plugin URI of the plugin
-#: elallas-for-woo.php
+#: elallas-for-woo.php:4
 msgid "https://github.com/uptools-io/elallas-for-woo"
 msgstr "https://github.com/uptools-io/elallas-for-woo"
 
 #. Description of the plugin
-#: elallas-for-woo.php
+#: elallas-for-woo.php:5
 msgid ""
 "Online withdrawal (elállás) button and case management for WooCommerce — "
 "compliant with Directive (EU) 2023/2673 and 415/2025. (XII. 23.) Korm. "
@@ -38,12 +38,12 @@ msgstr ""
 "vlády 415/2025. (XII. 23.)."
 
 #. Author of the plugin
-#: elallas-for-woo.php
+#: elallas-for-woo.php:9
 msgid "uptools.io"
 msgstr "uptools.io"
 
 #. Author URI of the plugin
-#: elallas-for-woo.php
+#: elallas-for-woo.php:10
 msgid "https://uptools.io"
 msgstr "https://uptools.io"
 
@@ -56,36 +56,70 @@ msgstr ""
 "pluginu alebo plugin znova nainštalujte zo ZIP súboru vydania."
 
 #: includes/Admin/AdminMenu.php:42 includes/Admin/AdminMenu.php:43
-#: includes/Admin/AdminMenu.php:101
+#: includes/Admin/AdminMenu.php:102
 msgid "Elállási ügyek"
 msgstr "Prípady odstúpenia od zmluvy"
 
-#: includes/Admin/AdminMenu.php:51
+#: includes/Admin/AdminMenu.php:52
 msgid "Elállás beállítások"
 msgstr "Nastavenia odstúpenia od zmluvy"
 
-#: includes/Admin/AdminMenu.php:52 includes/Admin/Settings/SettingsPage.php:63
+#: includes/Admin/AdminMenu.php:53 includes/Admin/Settings/SettingsPage.php:63
 msgid "Elállás – beállítások"
 msgstr "Odstúpenie od zmluvy – nastavenia"
 
-#: includes/Admin/AdminMenu.php:60 includes/Admin/Onboarding/Wizard.php:37
+#: includes/Admin/AdminMenu.php:61 includes/Admin/Onboarding/Wizard.php:37
 msgid "Elállás beüzemelése"
 msgstr "Sprevádzkovanie odstúpenia od zmluvy"
 
-#: includes/Admin/AdminMenu.php:75 includes/Admin/CaseDetailPage.php:27
+#: includes/Admin/AdminMenu.php:76 includes/Admin/CaseDetailPage.php:27
 #: includes/Admin/Onboarding/Wizard.php:27
 #: includes/Admin/Settings/SettingsPage.php:55
 msgid "Nincs jogosultságod ehhez az oldalhoz."
 msgstr "Na túto stránku nemáte oprávnenie."
 
-#: includes/Admin/AdminMenu.php:106
+#: includes/Admin/AdminMenu.php:108
 msgid "Keresés"
 msgstr "Hľadať"
 
+#: includes/Admin/BulkStatementDownload.php:54
 #: includes/Admin/CaseActions.php:38 includes/Admin/CaseActions.php:72
 #: includes/Admin/CaseRefundAction.php:46
 msgid "Nincs jogosultságod."
 msgstr "Nemáte oprávnenie."
+
+#: includes/Admin/BulkStatementDownload.php:81
+msgid ""
+"A kijelölt ügyekhez nincs letölthető elállási nyilatkozat, ezért nem készült "
+"letöltés."
+msgstr ""
+"K vybraným prípadom nie je k dispozícii žiadne vyhlásenie o odstúpení od "
+"zmluvy, preto sa nič nestiahlo."
+
+#: includes/Admin/BulkStatementDownload.php:82
+msgid ""
+"Több nyilatkozat letöltéséhez ZIP-tömörítés kell, de a szerveren nem érhető "
+"el a PHP ZipArchive bővítmény. Jelölj ki egyszerre egy ügyet, vagy kérd a "
+"tárhelyszolgáltatótól a zip bővítményt."
+msgstr ""
+"Na stiahnutie viacerých vyhlásení je potrebná kompresia ZIP, ale na serveri "
+"nie je dostupné rozšírenie PHP ZipArchive. Vyberte vždy len jeden prípad "
+"alebo požiadajte poskytovateľa hostingu o rozšírenie zip."
+
+#: includes/Admin/BulkStatementDownload.php:83
+msgid ""
+"A ZIP-fájl elkészítése nem sikerült. Próbáld újra, vagy töltsd le a "
+"nyilatkozatokat ügyenként."
+msgstr ""
+"Súbor ZIP sa nepodarilo vytvoriť. Skúste to znova alebo stiahnite vyhlásenia "
+"po jednotlivých prípadoch."
+
+#: includes/Admin/BulkStatementDownload.php:178
+msgid ""
+"Ezekhez az ügyekhez nincs elkészült elállási nyilatkozat, ezért kimaradtak:"
+msgstr ""
+"K týmto prípadom zatiaľ nie je vytvorené vyhlásenie o odstúpení od zmluvy, "
+"preto boli vynechané:"
 
 #: includes/Admin/CaseColumns.php:63
 msgid "Vendég"
@@ -127,17 +161,17 @@ msgid "Rendelés"
 msgstr "Objednávka"
 
 #: includes/Admin/CaseDetailSections.php:38
-#: includes/Admin/CasesListTable.php:49 templates/frontend/my-account.php:29
+#: includes/Admin/CasesListTable.php:50 templates/frontend/my-account.php:29
 msgid "Státusz"
 msgstr "Stav"
 
 #: includes/Admin/CaseDetailSections.php:39
-#: includes/Admin/CasesListTable.php:51 includes/Models/CaseStatus.php:55
+#: includes/Admin/CasesListTable.php:52 includes/Models/CaseStatus.php:55
 msgid "Beérkezett"
 msgstr "Prijaté"
 
 #: includes/Admin/CaseDetailSections.php:40
-#: includes/Admin/CasesListTable.php:52 includes/Admin/Onboarding/Wizard.php:84
+#: includes/Admin/CasesListTable.php:53 includes/Admin/Onboarding/Wizard.php:84
 #: includes/Admin/Settings/TabDeadline.php:34
 msgid "Határidő"
 msgstr "Lehota"
@@ -189,7 +223,7 @@ msgid "Időpont"
 msgstr "Dátum a čas"
 
 #: includes/Admin/CaseDetailSections.php:132
-#: includes/Admin/CasesListTable.php:50
+#: includes/Admin/CasesListTable.php:51
 msgid "Típus"
 msgstr "Typ"
 
@@ -303,39 +337,51 @@ msgstr ""
 msgid "Vásárló"
 msgstr "Zákazník"
 
-#: includes/Admin/CasesListTable.php:53
+#: includes/Admin/CasesListTable.php:49
+msgid "Fizetési mód"
+msgstr "Spôsob platby"
+
+#: includes/Admin/CasesListTable.php:54
 msgid "Tételek"
 msgstr "Položky"
 
-#: includes/Admin/CasesListTable.php:54
+#: includes/Admin/CasesListTable.php:55
+msgid "Visszatérítés"
+msgstr "Vrátenie peňazí"
+
+#: includes/Admin/CasesListTable.php:56
 msgid "Utolsó esemény"
 msgstr "Posledná udalosť"
 
-#: includes/Admin/CasesListTable.php:106
+#: includes/Admin/CasesListTable.php:108
 msgid "Manuális ellenőrzésre"
 msgstr "Na manuálnu kontrolu"
 
-#: includes/Admin/CasesListTable.php:107
+#: includes/Admin/CasesListTable.php:109
 msgid "Elfogadás"
 msgstr "Schváliť"
 
-#: includes/Admin/CasesListTable.php:108
+#: includes/Admin/CasesListTable.php:110
 msgid "Elutasítás"
 msgstr "Zamietnuť"
 
-#: includes/Admin/CasesListTable.php:109
+#: includes/Admin/CasesListTable.php:111
 msgid "Lezárás"
 msgstr "Uzavrieť"
 
-#: includes/Admin/CasesListTable.php:110
+#: includes/Admin/CasesListTable.php:112
 msgid "Törlés"
 msgstr "Odstrániť"
 
-#: includes/Admin/CasesListTable.php:127
+#: includes/Admin/CasesListTable.php:116
+msgid "Nyilatkozatok letöltése (PDF / ZIP)"
+msgstr "Stiahnuť vyhlásenia (PDF / ZIP)"
+
+#: includes/Admin/CasesListTable.php:134
 msgid "Minden státusz"
 msgstr "Všetky stavy"
 
-#: includes/Admin/CasesListTable.php:137
+#: includes/Admin/CasesListTable.php:144
 msgid "Szűrés"
 msgstr "Filtrovať"
 
@@ -549,7 +595,7 @@ msgid "Bolt adatai"
 msgstr "Údaje obchodu"
 
 #: includes/Admin/Onboarding/Wizard.php:82
-#: includes/Admin/Settings/TabGeneral.php:77
+#: includes/Admin/Settings/TabGeneral.php:78
 msgid "Elállási oldal"
 msgstr "Stránka odstúpenia od zmluvy"
 
@@ -620,6 +666,17 @@ msgstr ""
 msgid "Elállási oldal létrehozása"
 msgstr "Vytvoriť stránku odstúpenia od zmluvy"
 
+#: includes/Admin/OrderColumns.php:70
+msgid ""
+"Az ügy tételei alapján: visszatérítve, ha minden elállással érintett (nem "
+"kizárt) tétel a teljes mennyiségben vissza lett térítve, vagy a teljes "
+"rendelés vissza lett térítve. A rendelés más ügyéhez rögzített visszatérítés "
+"nem számít bele."
+msgstr ""
+"Podľa položiek prípadu: vrátené, ak boli všetky položky dotknuté odstúpením "
+"(okrem vylúčených) vrátené v plnom množstve, alebo ak bola vrátená celá "
+"objednávka. Vrátenie zaznamenané k inému prípadu objednávky sa nezapočítava."
+
 #: includes/Admin/OrderWithdrawalNotice.php:47
 msgid "Elállási igény"
 msgstr "Žiadosť o odstúpenie od zmluvy"
@@ -677,7 +734,7 @@ msgstr "— Vyberte dôvod —"
 
 #: includes/Admin/Settings/ComplianceGaranSection.php:34
 #: includes/Admin/Settings/TabCompliance.php:93
-#: includes/Admin/Settings/TabGeneral.php:65
+#: includes/Admin/Settings/TabGeneral.php:66
 msgid "Bekapcsolás"
 msgstr "Zapnutie"
 
@@ -716,7 +773,7 @@ msgstr "V galérii"
 
 #: includes/Admin/Settings/ComplianceGaranSection.php:58
 #: includes/Admin/Settings/TabCompliance.php:101
-#: includes/Admin/Settings/TabGeneral.php:94
+#: includes/Admin/Settings/TabGeneral.php:95
 msgid "Megjelenítési helyek"
 msgstr "Miesta zobrazenia"
 
@@ -928,7 +985,7 @@ msgid "Szavatossági oldal"
 msgstr "Stránka zákonnej záruky"
 
 #: includes/Admin/Settings/TabCompliance.php:137
-#: includes/Admin/Settings/TabGeneral.php:85
+#: includes/Admin/Settings/TabGeneral.php:86
 msgid "— Válassz oldalt —"
 msgstr "— Vyberte stránku —"
 
@@ -1085,39 +1142,57 @@ msgstr "0 = neobmedzené uchovávanie."
 msgid "E-mailek"
 msgstr "E-maily"
 
-#: includes/Admin/Settings/TabEmails.php:61
+#: includes/Admin/Settings/TabEmails.php:62
 msgid "E-mail értesítések"
 msgstr "E-mailové upozornenia"
 
-#: includes/Admin/Settings/TabEmails.php:64
+#: includes/Admin/Settings/TabEmails.php:65
 msgid "Vásárlói visszaigazolás"
 msgstr "Potvrdenie pre zákazníka"
 
-#: includes/Admin/Settings/TabEmails.php:65
+#: includes/Admin/Settings/TabEmails.php:66
 msgid "Visszaigazoló e-mail a vásárlónak (tartós adathordozó)"
 msgstr "Potvrdzujúci e-mail pre zákazníka (trvanlivý nosič)"
 
-#: includes/Admin/Settings/TabEmails.php:68
+#: includes/Admin/Settings/TabEmails.php:69
 msgid "Admin értesítés"
 msgstr "Upozornenie pre administrátora"
 
-#: includes/Admin/Settings/TabEmails.php:69
+#: includes/Admin/Settings/TabEmails.php:70
 msgid "Értesítés az adminisztrátornak új elállásról"
 msgstr "Upozornenie administrátorovi o novom odstúpení od zmluvy"
 
-#: includes/Admin/Settings/TabEmails.php:72
+#: includes/Admin/Settings/TabEmails.php:73
+msgid "PDF az admin értesítőben"
+msgstr "PDF v upozornení pre administrátora"
+
+#: includes/Admin/Settings/TabEmails.php:75
+msgid "Elállási nyilatkozat PDF csatolása az admin értesítőhöz"
+msgstr "Priložiť PDF vyhlásenia o odstúpení k upozorneniu pre administrátora"
+
+#: includes/Admin/Settings/TabEmails.php:76
+msgid ""
+"Az ügyhöz már elkészült nyilatkozatot csatolja (ha még nincs, egyszer "
+"elkészíti). Csak akkor működik, ha a Dokumentumok fülön be van kapcsolva a "
+"PDF generálása."
+msgstr ""
+"Priloží vyhlásenie už vytvorené k prípadu (ak ešte neexistuje, raz ho "
+"vytvorí). Funguje len vtedy, keď je na karte Dokumenty zapnuté generovanie "
+"PDF."
+
+#: includes/Admin/Settings/TabEmails.php:80
 msgid "Státusz e-mail"
 msgstr "Stavový e-mail"
 
-#: includes/Admin/Settings/TabEmails.php:73
+#: includes/Admin/Settings/TabEmails.php:81
 msgid "Vásárló értesítése státuszváltozáskor"
 msgstr "Upozornenie zákazníka pri zmene stavu"
 
-#: includes/Admin/Settings/TabEmails.php:76
+#: includes/Admin/Settings/TabEmails.php:84
 msgid "Admin címzett"
 msgstr "Príjemca (administrátor)"
 
-#: includes/Admin/Settings/TabEmails.php:77
+#: includes/Admin/Settings/TabEmails.php:85
 msgid ""
 "Több címzett is megadható vesszővel, pontosvesszővel vagy szóközzel "
 "elválasztva. Üresen hagyva az oldal adminisztrátori e-mail címe."
@@ -1126,11 +1201,11 @@ msgstr ""
 "medzerami. Ak pole necháte prázdne, použije sa e-mailová adresa "
 "administrátora webu."
 
-#: includes/Admin/Settings/TabEmails.php:80
+#: includes/Admin/Settings/TabEmails.php:88
 msgid "Vásárlói e-mail extra szöveg"
 msgstr "Doplnkový text zákazníckeho e-mailu"
 
-#: includes/Admin/Settings/TabEmails.php:81
+#: includes/Admin/Settings/TabEmails.php:89
 msgid ""
 "A visszaigazoló e-mail aljához fűzött szöveg (pl. visszaküldési cím, "
 "ügyfélszolgálat). A tárgyat és a fejlécet a WooCommerce → Beállítások → E-"
@@ -1142,11 +1217,11 @@ msgstr ""
 "WooCommerce → Nastavenia → E-maily a celú šablónu môžete prepísať v "
 "priečinku elallas-for-woo/emails/ vašej šablóny."
 
-#: includes/Admin/Settings/TabEmails.php:84
+#: includes/Admin/Settings/TabEmails.php:92
 msgid "Feladó neve"
 msgstr "Meno odosielateľa"
 
-#: includes/Admin/Settings/TabEmails.php:85
+#: includes/Admin/Settings/TabEmails.php:93
 msgid ""
 "A plugin e-mailjeinek feladó neve. Üresen hagyva a WooCommerce beállítás "
 "érvényes."
@@ -1154,11 +1229,11 @@ msgstr ""
 "Meno odosielateľa e-mailov pluginu. Ak necháte prázdne, použije sa "
 "nastavenie WooCommerce."
 
-#: includes/Admin/Settings/TabEmails.php:88
+#: includes/Admin/Settings/TabEmails.php:96
 msgid "Feladó e-mail címe"
 msgstr "E-mailová adresa odosielateľa"
 
-#: includes/Admin/Settings/TabEmails.php:89
+#: includes/Admin/Settings/TabEmails.php:97
 msgid ""
 "A plugin e-mailjeinek feladó (From) címe. Állítsd egy figyelt postafiókra, "
 "hogy a vásárlói válaszok is megérkezzenek. Üresen hagyva a WooCommerce "
@@ -1253,43 +1328,64 @@ msgstr "Žiadne vylúčené položky."
 msgid "Név"
 msgstr "Názov"
 
-#: includes/Admin/Settings/TabGeneral.php:62
+#: includes/Admin/Settings/TabGeneral.php:63
 msgid "Általános beállítások"
 msgstr "Všeobecné nastavenia"
 
-#: includes/Admin/Settings/TabGeneral.php:66
+#: includes/Admin/Settings/TabGeneral.php:67
 msgid "Online elállási nyilatkozat engedélyezése"
 msgstr "Povoliť online vyhlásenie o odstúpení od zmluvy"
 
-#: includes/Admin/Settings/TabGeneral.php:69
+#: includes/Admin/Settings/TabGeneral.php:70
 msgid "Gomb felirata"
 msgstr "Text tlačidla"
 
-#: includes/Admin/Settings/TabGeneral.php:73
+#: includes/Admin/Settings/TabGeneral.php:74
 msgid "Megerősítés gomb felirata"
 msgstr "Text potvrdzovacieho tlačidla"
 
-#: includes/Admin/Settings/TabGeneral.php:90
+#: includes/Admin/Settings/TabGeneral.php:91
 msgid "Az az oldal, amely tartalmazza az [elallas_form] rövidkódot."
 msgstr "Stránka, ktorá obsahuje skrátený kód [elallas_form]."
 
-#: includes/Admin/Settings/TabGeneral.php:96
+#: includes/Admin/Settings/TabGeneral.php:97
 msgid "Fiók oldalon"
 msgstr "Na stránke účtu"
 
-#: includes/Admin/Settings/TabGeneral.php:97
+#: includes/Admin/Settings/TabGeneral.php:98
 msgid "Rendelés részleteinél"
 msgstr "Pri detailoch objednávky"
 
-#: includes/Admin/Settings/TabGeneral.php:98
+#: includes/Admin/Settings/TabGeneral.php:99
 msgid "Rendelési e-mailben"
 msgstr "V e-maile s objednávkou"
 
-#: includes/Admin/Settings/TabGeneral.php:102
+#: includes/Admin/Settings/TabGeneral.php:103
+msgid "Automatikus lezárás"
+msgstr "Automatické uzavretie"
+
+#: includes/Admin/Settings/TabGeneral.php:105
+msgid "Ügy automatikus lezárása visszatérítéskor"
+msgstr "Automaticky uzavrieť prípad pri vrátení peňazí"
+
+#: includes/Admin/Settings/TabGeneral.php:106
+msgid ""
+"Ha a rendelést a WooCommerce-ben vagy a fizetési szolgáltatónál (pl. kártyás "
+"fizetésnél) visszatérítik, és ezzel az ügy minden tétele vissza van térítve, "
+"az ügy lezárt állapotba kerül. Csak a visszaigazolt vagy elfogadott, még "
+"nyitott ügyeket zárja le; az elutasított, törölt és ellenőrzésre váró "
+"ügyekhez nem nyúl."
+msgstr ""
+"Ak sa objednávka vráti vo WooCommerce alebo u poskytovateľa platby (napr. "
+"pri platbe kartou) a tým sú vrátené všetky položky prípadu, prípad sa "
+"uzavrie. Uzatvárajú sa len potvrdené alebo prijaté, ešte otvorené prípady; "
+"zamietnuté, zmazané a prípady čakajúce na kontrolu zostávajú bez zmeny."
+
+#: includes/Admin/Settings/TabGeneral.php:110
 msgid "Debug naplózás"
 msgstr "Ladiace zaznamenávanie (debug)"
 
-#: includes/Admin/Settings/TabGeneral.php:104
+#: includes/Admin/Settings/TabGeneral.php:112
 msgid ""
 "Részletes naplózás a WooCommerce → Állapot → Naplók alá (forrás: elallas-for-"
 "woo)"
@@ -1297,7 +1393,7 @@ msgstr ""
 "Podrobné zaznamenávanie do WooCommerce → Stav → Záznamy (zdroj: elallas-for-"
 "woo)"
 
-#: includes/Admin/Settings/TabGeneral.php:105
+#: includes/Admin/Settings/TabGeneral.php:113
 msgid ""
 "Hibák és figyelmeztetések bekapcsolás nélkül is naplózódnak. Bekapcsolva a "
 "részletes (info/debug) események is bekerülnek. Nem tartalmaz személyes "
@@ -1599,21 +1695,33 @@ msgstr "Objednávka patrí k inému účtu."
 msgid "Az elállási határidő lejárt."
 msgstr "Lehota na odstúpenie od zmluvy uplynula."
 
-#: includes/Emails/AdminNotification.php:27
+#: includes/Domain/RefundState.php:105
+msgid "Visszatérítve"
+msgstr "Vrátené"
+
+#: includes/Domain/RefundState.php:106
+msgid "Részben visszatérítve"
+msgstr "Čiastočne vrátené"
+
+#: includes/Domain/RefundState.php:107
+msgid "Nincs visszatérítve"
+msgstr "Nevrátené"
+
+#: includes/Emails/AdminNotification.php:30
 msgid "Új elállási nyilatkozat (admin)"
 msgstr "Nové vyhlásenie o odstúpení od zmluvy (administrátor)"
 
-#: includes/Emails/AdminNotification.php:28
+#: includes/Emails/AdminNotification.php:31
 msgid "Értesítés a kereskedő felé, ha új elállási nyilatkozat érkezik."
 msgstr ""
 "Upozornenie pre predávajúceho pri prijatí nového vyhlásenia o odstúpení od "
 "zmluvy."
 
-#: includes/Emails/AdminNotification.php:59
+#: includes/Emails/AdminNotification.php:62
 msgid "Új elállási nyilatkozat érkezett – #{order_number}"
 msgstr "Prijaté nové vyhlásenie o odstúpení od zmluvy – #{order_number}"
 
-#: includes/Emails/AdminNotification.php:68
+#: includes/Emails/AdminNotification.php:71
 #: templates/frontend/my-account.php:56
 msgid "Új elállási nyilatkozat"
 msgstr "Nové vyhlásenie o odstúpení od zmluvy"
@@ -1664,11 +1772,11 @@ msgstr "Relácia vypršala. Skúste to znova, prosím."
 msgid "Elállás a szerződéstől"
 msgstr "Odstúpenie od zmluvy"
 
-#: includes/Frontend/StepProcessor.php:82
+#: includes/Frontend/StepProcessor.php:78
 msgid "Kérjük, válasszon legalább egy terméket."
 msgstr "Vyberte, prosím, aspoň jeden produkt."
 
-#: includes/Frontend/StepProcessor.php:115
+#: includes/Frontend/StepProcessor.php:107
 msgid "A folytatáshoz minden nyilatkozatot el kell fogadnia."
 msgstr "Na pokračovanie musíte prijať všetky vyhlásenia."
 
@@ -1764,19 +1872,19 @@ msgstr "Nedá sa určiť – vyžaduje manuálnu kontrolu"
 msgid "Elállási nyilatkozat"
 msgstr "Vyhlásenie o odstúpení od zmluvy"
 
-#: includes/Pdf/DownloadHandler.php:117
+#: includes/Pdf/DownloadHandler.php:81
 msgid "A dokumentum nem érhető el."
 msgstr "Dokument nie je dostupný."
 
-#: includes/Pdf/DownloadHandler.php:118
+#: includes/Pdf/DownloadHandler.php:82
 msgid "Hozzáférés megtagadva"
 msgstr "Prístup zamietnutý"
 
-#: includes/Plugin.php:180
+#: includes/Plugin.php:182
 msgid "Beállítások"
 msgstr "Nastavenia"
 
-#: includes/Plugin.php:193
+#: includes/Plugin.php:195
 msgid "WooCommerce must be installed and active for this plugin to work."
 msgstr ""
 "Aby tento plugin fungoval, musí byť WooCommerce nainštalovaný a aktívny."
@@ -1860,6 +1968,15 @@ msgstr "Odstúpenie prijaté"
 msgid "Elállás lezárva"
 msgstr "Odstúpenie uzavreté"
 
+#. translators: %s: number of orders.
+#: includes/Woo/OrderStatusManager.php:87
+#, php-format
+msgid " <span class=\"count\">(%s)</span>"
+msgid_plural " <span class=\"count\">(%s)</span>"
+msgstr[0] " <span class=\"count\">(%s)</span>"
+msgstr[1] " <span class=\"count\">(%s)</span>"
+msgstr[2] " <span class=\"count\">(%s)</span>"
+
 #: includes/Woo/OrderStatusManager.php:166
 msgid "Elállási ügy státusz-szinkron."
 msgstr "Synchronizácia stavu prípadu odstúpenia od zmluvy."
@@ -1874,13 +1991,13 @@ msgid ""
 msgstr "Nie je čo vracať: všetky položky sú 0 alebo už boli vrátené."
 
 #. translators: %s: case number.
-#: includes/Woo/RefundCreator.php:52
+#: includes/Woo/RefundCreator.php:90
 #, php-format
 msgid "Elállás: %s"
 msgstr "Odstúpenie: %s"
 
 #. translators: 1: refund amount, 2: refund ID.
-#: includes/Woo/RefundCreator.php:122
+#: includes/Woo/RefundCreator.php:147
 #, php-format
 msgid "Visszatérítés rögzítve a WooCommerce-ben: %1$s (#%2$d)."
 msgstr "Vrátenie peňazí zaznamenané vo WooCommerce: %1$s (#%2$d)."

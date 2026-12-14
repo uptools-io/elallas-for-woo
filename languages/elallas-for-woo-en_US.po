@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Elállás for WooCommerce 1.0.14\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/elallas-for-woo\n"
-"POT-Creation-Date: 2026-09-30T13:22:38+00:00\n"
-"PO-Revision-Date: 2026-09-25 20:45+0200\n"
+"POT-Creation-Date: 2026-12-14T12:27:41+00:00\n"
+"PO-Revision-Date: 2026-12-14 12:00+0100\n"
 "Last-Translator: uptools.io <hello@uptools.io>\n"
 "Language-Team: English (United States) <en_US@li.org>\n"
 "Language: en_US\n"
@@ -17,27 +17,27 @@ msgstr ""
 "X-Generator: WP-CLI 2.11.0\n"
 
 #. Plugin Name of the plugin
-#: elallas-for-woo.php
+#: elallas-for-woo.php:3
 msgid "Elállás for WooCommerce"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: elallas-for-woo.php
+#: elallas-for-woo.php:4
 msgid "https://github.com/uptools-io/elallas-for-woo"
 msgstr ""
 
 #. Description of the plugin
-#: elallas-for-woo.php
+#: elallas-for-woo.php:5
 msgid "Online withdrawal (elállás) button and case management for WooCommerce — compliant with Directive (EU) 2023/2673 and 415/2025. (XII. 23.) Korm. rendelet."
 msgstr "Online withdrawal (elállás) button and case management for WooCommerce — compliant with Directive (EU) 2023/2673 and 415/2025. (XII. 23.) Korm. rendelet."
 
 #. Author of the plugin
-#: elallas-for-woo.php
+#: elallas-for-woo.php:9
 msgid "uptools.io"
 msgstr ""
 
 #. Author URI of the plugin
-#: elallas-for-woo.php
+#: elallas-for-woo.php:10
 msgid "https://uptools.io"
 msgstr ""
 
@@ -46,36 +46,53 @@ msgid "Autoloader not found. Please run \"composer install\" in the plugin direc
 msgstr ""
 
 #: includes/Admin/AdminMenu.php:42 includes/Admin/AdminMenu.php:43
-#: includes/Admin/AdminMenu.php:101
+#: includes/Admin/AdminMenu.php:102
 msgid "Elállási ügyek"
 msgstr "Withdrawal cases"
 
-#: includes/Admin/AdminMenu.php:51
+#: includes/Admin/AdminMenu.php:52
 msgid "Elállás beállítások"
 msgstr "Withdrawal settings"
 
-#: includes/Admin/AdminMenu.php:52 includes/Admin/Settings/SettingsPage.php:63
+#: includes/Admin/AdminMenu.php:53 includes/Admin/Settings/SettingsPage.php:63
 msgid "Elállás – beállítások"
 msgstr "Withdrawal – settings"
 
-#: includes/Admin/AdminMenu.php:60 includes/Admin/Onboarding/Wizard.php:37
+#: includes/Admin/AdminMenu.php:61 includes/Admin/Onboarding/Wizard.php:37
 msgid "Elállás beüzemelése"
 msgstr "Withdrawal setup"
 
-#: includes/Admin/AdminMenu.php:75 includes/Admin/CaseDetailPage.php:27
+#: includes/Admin/AdminMenu.php:76 includes/Admin/CaseDetailPage.php:27
 #: includes/Admin/Onboarding/Wizard.php:27
 #: includes/Admin/Settings/SettingsPage.php:55
 msgid "Nincs jogosultságod ehhez az oldalhoz."
 msgstr "You do not have permission to access this page."
 
-#: includes/Admin/AdminMenu.php:106
+#: includes/Admin/AdminMenu.php:108
 msgid "Keresés"
 msgstr "Search"
 
+#: includes/Admin/BulkStatementDownload.php:54
 #: includes/Admin/CaseActions.php:38 includes/Admin/CaseActions.php:72
 #: includes/Admin/CaseRefundAction.php:46
 msgid "Nincs jogosultságod."
 msgstr "You do not have permission."
+
+#: includes/Admin/BulkStatementDownload.php:81
+msgid "A kijelölt ügyekhez nincs letölthető elállási nyilatkozat, ezért nem készült letöltés."
+msgstr "None of the selected cases has a withdrawal statement to download, so nothing was downloaded."
+
+#: includes/Admin/BulkStatementDownload.php:82
+msgid "Több nyilatkozat letöltéséhez ZIP-tömörítés kell, de a szerveren nem érhető el a PHP ZipArchive bővítmény. Jelölj ki egyszerre egy ügyet, vagy kérd a tárhelyszolgáltatótól a zip bővítményt."
+msgstr "Downloading several statements needs ZIP compression, but the PHP ZipArchive extension is not available on the server. Select one case at a time, or ask your host to enable the zip extension."
+
+#: includes/Admin/BulkStatementDownload.php:83
+msgid "A ZIP-fájl elkészítése nem sikerült. Próbáld újra, vagy töltsd le a nyilatkozatokat ügyenként."
+msgstr "The ZIP file could not be created. Try again, or download the statements case by case."
+
+#: includes/Admin/BulkStatementDownload.php:178
+msgid "Ezekhez az ügyekhez nincs elkészült elállási nyilatkozat, ezért kimaradtak:"
+msgstr "These cases have no withdrawal statement yet, so they were left out:"
 
 #: includes/Admin/CaseColumns.php:63
 msgid "Vendég"
@@ -117,17 +134,17 @@ msgid "Rendelés"
 msgstr "Order"
 
 #: includes/Admin/CaseDetailSections.php:38
-#: includes/Admin/CasesListTable.php:49 templates/frontend/my-account.php:29
+#: includes/Admin/CasesListTable.php:50 templates/frontend/my-account.php:29
 msgid "Státusz"
 msgstr "Status"
 
 #: includes/Admin/CaseDetailSections.php:39
-#: includes/Admin/CasesListTable.php:51 includes/Models/CaseStatus.php:55
+#: includes/Admin/CasesListTable.php:52 includes/Models/CaseStatus.php:55
 msgid "Beérkezett"
 msgstr "Received"
 
 #: includes/Admin/CaseDetailSections.php:40
-#: includes/Admin/CasesListTable.php:52 includes/Admin/Onboarding/Wizard.php:84
+#: includes/Admin/CasesListTable.php:53 includes/Admin/Onboarding/Wizard.php:84
 #: includes/Admin/Settings/TabDeadline.php:34
 msgid "Határidő"
 msgstr "Deadline"
@@ -179,7 +196,7 @@ msgid "Időpont"
 msgstr "Timestamp"
 
 #: includes/Admin/CaseDetailSections.php:132
-#: includes/Admin/CasesListTable.php:50
+#: includes/Admin/CasesListTable.php:51
 msgid "Típus"
 msgstr "Type"
 
@@ -281,39 +298,51 @@ msgstr "Invoicing plugin detected: depending on its own settings it may issue a 
 msgid "Vásárló"
 msgstr "Customer"
 
-#: includes/Admin/CasesListTable.php:53
+#: includes/Admin/CasesListTable.php:49
+msgid "Fizetési mód"
+msgstr "Payment method"
+
+#: includes/Admin/CasesListTable.php:54
 msgid "Tételek"
 msgstr "Items"
 
-#: includes/Admin/CasesListTable.php:54
+#: includes/Admin/CasesListTable.php:55
+msgid "Visszatérítés"
+msgstr "Refund"
+
+#: includes/Admin/CasesListTable.php:56
 msgid "Utolsó esemény"
 msgstr "Last event"
 
-#: includes/Admin/CasesListTable.php:106
+#: includes/Admin/CasesListTable.php:108
 msgid "Manuális ellenőrzésre"
 msgstr "Mark for manual review"
 
-#: includes/Admin/CasesListTable.php:107
+#: includes/Admin/CasesListTable.php:109
 msgid "Elfogadás"
 msgstr "Approve"
 
-#: includes/Admin/CasesListTable.php:108
+#: includes/Admin/CasesListTable.php:110
 msgid "Elutasítás"
 msgstr "Reject"
 
-#: includes/Admin/CasesListTable.php:109
+#: includes/Admin/CasesListTable.php:111
 msgid "Lezárás"
 msgstr "Close"
 
-#: includes/Admin/CasesListTable.php:110
+#: includes/Admin/CasesListTable.php:112
 msgid "Törlés"
 msgstr "Delete"
 
-#: includes/Admin/CasesListTable.php:127
+#: includes/Admin/CasesListTable.php:116
+msgid "Nyilatkozatok letöltése (PDF / ZIP)"
+msgstr "Download statements (PDF / ZIP)"
+
+#: includes/Admin/CasesListTable.php:134
 msgid "Minden státusz"
 msgstr "All statuses"
 
-#: includes/Admin/CasesListTable.php:137
+#: includes/Admin/CasesListTable.php:144
 msgid "Szűrés"
 msgstr "Filter"
 
@@ -478,7 +507,7 @@ msgid "Bolt adatai"
 msgstr "Store details"
 
 #: includes/Admin/Onboarding/Wizard.php:82
-#: includes/Admin/Settings/TabGeneral.php:77
+#: includes/Admin/Settings/TabGeneral.php:78
 msgid "Elállási oldal"
 msgstr "Withdrawal page"
 
@@ -538,6 +567,10 @@ msgstr "We will create a \"Withdrawal\" page with the [elallas_form] shortcode."
 msgid "Elállási oldal létrehozása"
 msgstr "Create withdrawal page"
 
+#: includes/Admin/OrderColumns.php:70
+msgid "Az ügy tételei alapján: visszatérítve, ha minden elállással érintett (nem kizárt) tétel a teljes mennyiségben vissza lett térítve, vagy a teljes rendelés vissza lett térítve. A rendelés más ügyéhez rögzített visszatérítés nem számít bele."
+msgstr "Based on the case's items: refunded when every withdrawn (non-excepted) item has been refunded in full quantity, or when the whole order has been refunded. Refunds recorded for another case of the order do not count."
+
 #: includes/Admin/OrderWithdrawalNotice.php:47
 msgid "Elállási igény"
 msgstr "Withdrawal request"
@@ -595,7 +628,7 @@ msgstr "— Select a reason —"
 
 #: includes/Admin/Settings/ComplianceGaranSection.php:34
 #: includes/Admin/Settings/TabCompliance.php:93
-#: includes/Admin/Settings/TabGeneral.php:65
+#: includes/Admin/Settings/TabGeneral.php:66
 msgid "Bekapcsolás"
 msgstr "Enable"
 
@@ -630,7 +663,7 @@ msgstr "In the gallery"
 
 #: includes/Admin/Settings/ComplianceGaranSection.php:58
 #: includes/Admin/Settings/TabCompliance.php:101
-#: includes/Admin/Settings/TabGeneral.php:94
+#: includes/Admin/Settings/TabGeneral.php:95
 msgid "Megjelenítési helyek"
 msgstr "Display locations"
 
@@ -773,7 +806,7 @@ msgid "Szavatossági oldal"
 msgstr "Legal guarantee page"
 
 #: includes/Admin/Settings/TabCompliance.php:137
-#: includes/Admin/Settings/TabGeneral.php:85
+#: includes/Admin/Settings/TabGeneral.php:86
 msgid "— Válassz oldalt —"
 msgstr "— Select a page —"
 
@@ -907,63 +940,75 @@ msgstr "0 = unlimited retention."
 msgid "E-mailek"
 msgstr "Emails"
 
-#: includes/Admin/Settings/TabEmails.php:61
+#: includes/Admin/Settings/TabEmails.php:62
 msgid "E-mail értesítések"
 msgstr "Email notifications"
 
-#: includes/Admin/Settings/TabEmails.php:64
+#: includes/Admin/Settings/TabEmails.php:65
 msgid "Vásárlói visszaigazolás"
 msgstr "Customer confirmation"
 
-#: includes/Admin/Settings/TabEmails.php:65
+#: includes/Admin/Settings/TabEmails.php:66
 msgid "Visszaigazoló e-mail a vásárlónak (tartós adathordozó)"
 msgstr "Confirmation email to the customer (durable medium)"
 
-#: includes/Admin/Settings/TabEmails.php:68
+#: includes/Admin/Settings/TabEmails.php:69
 msgid "Admin értesítés"
 msgstr "Admin notification"
 
-#: includes/Admin/Settings/TabEmails.php:69
+#: includes/Admin/Settings/TabEmails.php:70
 msgid "Értesítés az adminisztrátornak új elállásról"
 msgstr "Notify the administrator of a new withdrawal"
 
-#: includes/Admin/Settings/TabEmails.php:72
+#: includes/Admin/Settings/TabEmails.php:73
+msgid "PDF az admin értesítőben"
+msgstr "PDF in the admin notification"
+
+#: includes/Admin/Settings/TabEmails.php:75
+msgid "Elállási nyilatkozat PDF csatolása az admin értesítőhöz"
+msgstr "Attach the withdrawal statement PDF to the admin notification"
+
+#: includes/Admin/Settings/TabEmails.php:76
+msgid "Az ügyhöz már elkészült nyilatkozatot csatolja (ha még nincs, egyszer elkészíti). Csak akkor működik, ha a Dokumentumok fülön be van kapcsolva a PDF generálása."
+msgstr "Attaches the statement already generated for the case (if there is none yet, it is generated once). Works only when PDF generation is switched on in the Documents tab."
+
+#: includes/Admin/Settings/TabEmails.php:80
 msgid "Státusz e-mail"
 msgstr "Status email"
 
-#: includes/Admin/Settings/TabEmails.php:73
+#: includes/Admin/Settings/TabEmails.php:81
 msgid "Vásárló értesítése státuszváltozáskor"
 msgstr "Notify the customer when the status changes"
 
-#: includes/Admin/Settings/TabEmails.php:76
+#: includes/Admin/Settings/TabEmails.php:84
 msgid "Admin címzett"
 msgstr "Admin recipient"
 
-#: includes/Admin/Settings/TabEmails.php:77
+#: includes/Admin/Settings/TabEmails.php:85
 msgid "Több címzett is megadható vesszővel, pontosvesszővel vagy szóközzel elválasztva. Üresen hagyva az oldal adminisztrátori e-mail címe."
 msgstr "Multiple recipients can be given, separated by commas, semicolons or spaces. If left empty, the site administrator's e-mail address is used."
 
-#: includes/Admin/Settings/TabEmails.php:80
+#: includes/Admin/Settings/TabEmails.php:88
 msgid "Vásárlói e-mail extra szöveg"
 msgstr "Customer email extra text"
 
-#: includes/Admin/Settings/TabEmails.php:81
+#: includes/Admin/Settings/TabEmails.php:89
 msgid "A visszaigazoló e-mail aljához fűzött szöveg (pl. visszaküldési cím, ügyfélszolgálat). A tárgyat és a fejlécet a WooCommerce → Beállítások → E-mailek alatt szabhatod testre, a teljes sablont pedig a témád elallas-for-woo/emails/ mappájában írhatod felül."
 msgstr "Text appended to the bottom of the confirmation email (e.g. return address, customer service). You can customise the subject and header under WooCommerce → Settings → Emails, and override the full template in your theme's elallas-for-woo/emails/ folder."
 
-#: includes/Admin/Settings/TabEmails.php:84
+#: includes/Admin/Settings/TabEmails.php:92
 msgid "Feladó neve"
 msgstr "Sender name"
 
-#: includes/Admin/Settings/TabEmails.php:85
+#: includes/Admin/Settings/TabEmails.php:93
 msgid "A plugin e-mailjeinek feladó neve. Üresen hagyva a WooCommerce beállítás érvényes."
 msgstr "The sender name for the plugin's emails. If left empty, the WooCommerce setting applies."
 
-#: includes/Admin/Settings/TabEmails.php:88
+#: includes/Admin/Settings/TabEmails.php:96
 msgid "Feladó e-mail címe"
 msgstr "Sender email address"
 
-#: includes/Admin/Settings/TabEmails.php:89
+#: includes/Admin/Settings/TabEmails.php:97
 msgid "A plugin e-mailjeinek feladó (From) címe. Állítsd egy figyelt postafiókra, hogy a vásárlói válaszok is megérkezzenek. Üresen hagyva a WooCommerce alapértelmezett feladó címe."
 msgstr "The sender (From) address for the plugin's emails. Set it to a monitored mailbox so that customer replies also arrive. If left empty, the WooCommerce default sender address is used."
 
@@ -1036,47 +1081,59 @@ msgstr "No excluded items."
 msgid "Név"
 msgstr "Name"
 
-#: includes/Admin/Settings/TabGeneral.php:62
+#: includes/Admin/Settings/TabGeneral.php:63
 msgid "Általános beállítások"
 msgstr "General settings"
 
-#: includes/Admin/Settings/TabGeneral.php:66
+#: includes/Admin/Settings/TabGeneral.php:67
 msgid "Online elállási nyilatkozat engedélyezése"
 msgstr "Enable the online withdrawal declaration"
 
-#: includes/Admin/Settings/TabGeneral.php:69
+#: includes/Admin/Settings/TabGeneral.php:70
 msgid "Gomb felirata"
 msgstr "Button label"
 
-#: includes/Admin/Settings/TabGeneral.php:73
+#: includes/Admin/Settings/TabGeneral.php:74
 msgid "Megerősítés gomb felirata"
 msgstr "Confirmation button label"
 
-#: includes/Admin/Settings/TabGeneral.php:90
+#: includes/Admin/Settings/TabGeneral.php:91
 msgid "Az az oldal, amely tartalmazza az [elallas_form] rövidkódot."
 msgstr "The page that contains the [elallas_form] shortcode."
 
-#: includes/Admin/Settings/TabGeneral.php:96
+#: includes/Admin/Settings/TabGeneral.php:97
 msgid "Fiók oldalon"
 msgstr "On the account page"
 
-#: includes/Admin/Settings/TabGeneral.php:97
+#: includes/Admin/Settings/TabGeneral.php:98
 msgid "Rendelés részleteinél"
 msgstr "On the order details"
 
-#: includes/Admin/Settings/TabGeneral.php:98
+#: includes/Admin/Settings/TabGeneral.php:99
 msgid "Rendelési e-mailben"
 msgstr "In order email"
 
-#: includes/Admin/Settings/TabGeneral.php:102
+#: includes/Admin/Settings/TabGeneral.php:103
+msgid "Automatikus lezárás"
+msgstr "Automatic closing"
+
+#: includes/Admin/Settings/TabGeneral.php:105
+msgid "Ügy automatikus lezárása visszatérítéskor"
+msgstr "Close the case automatically on refund"
+
+#: includes/Admin/Settings/TabGeneral.php:106
+msgid "Ha a rendelést a WooCommerce-ben vagy a fizetési szolgáltatónál (pl. kártyás fizetésnél) visszatérítik, és ezzel az ügy minden tétele vissza van térítve, az ügy lezárt állapotba kerül. Csak a visszaigazolt vagy elfogadott, még nyitott ügyeket zárja le; az elutasított, törölt és ellenőrzésre váró ügyekhez nem nyúl."
+msgstr "When the order is refunded in WooCommerce or by the payment provider (e.g. a card payment) and this refunds every item of the case, the case is closed. Only confirmed or accepted cases that are still open are closed; rejected, cancelled and pending-review cases are left alone."
+
+#: includes/Admin/Settings/TabGeneral.php:110
 msgid "Debug naplózás"
 msgstr "Debug logging"
 
-#: includes/Admin/Settings/TabGeneral.php:104
+#: includes/Admin/Settings/TabGeneral.php:112
 msgid "Részletes naplózás a WooCommerce → Állapot → Naplók alá (forrás: elallas-for-woo)"
 msgstr "Detailed logging under WooCommerce → Status → Logs (source: elallas-for-woo)"
 
-#: includes/Admin/Settings/TabGeneral.php:105
+#: includes/Admin/Settings/TabGeneral.php:113
 msgid "Hibák és figyelmeztetések bekapcsolás nélkül is naplózódnak. Bekapcsolva a részletes (info/debug) események is bekerülnek. Nem tartalmaz személyes adatot."
 msgstr "Errors and warnings are logged even without this enabled. When enabled, detailed (info/debug) events are also included. Contains no personal data."
 
@@ -1310,19 +1367,31 @@ msgstr "The order belongs to another account."
 msgid "Az elállási határidő lejárt."
 msgstr "The withdrawal deadline has expired."
 
-#: includes/Emails/AdminNotification.php:27
+#: includes/Domain/RefundState.php:105
+msgid "Visszatérítve"
+msgstr "Refunded"
+
+#: includes/Domain/RefundState.php:106
+msgid "Részben visszatérítve"
+msgstr "Partially refunded"
+
+#: includes/Domain/RefundState.php:107
+msgid "Nincs visszatérítve"
+msgstr "Not refunded"
+
+#: includes/Emails/AdminNotification.php:30
 msgid "Új elállási nyilatkozat (admin)"
 msgstr "New withdrawal declaration (admin)"
 
-#: includes/Emails/AdminNotification.php:28
+#: includes/Emails/AdminNotification.php:31
 msgid "Értesítés a kereskedő felé, ha új elállási nyilatkozat érkezik."
 msgstr "Notification to the merchant when a new withdrawal declaration arrives."
 
-#: includes/Emails/AdminNotification.php:59
+#: includes/Emails/AdminNotification.php:62
 msgid "Új elállási nyilatkozat érkezett – #{order_number}"
 msgstr "New withdrawal declaration received – #{order_number}"
 
-#: includes/Emails/AdminNotification.php:68
+#: includes/Emails/AdminNotification.php:71
 #: templates/frontend/my-account.php:56
 msgid "Új elállási nyilatkozat"
 msgstr "New withdrawal declaration"
@@ -1367,11 +1436,11 @@ msgstr "Your session has expired. Please try again."
 msgid "Elállás a szerződéstől"
 msgstr "Withdrawal from the contract"
 
-#: includes/Frontend/StepProcessor.php:82
+#: includes/Frontend/StepProcessor.php:78
 msgid "Kérjük, válasszon legalább egy terméket."
 msgstr "Please select at least one product."
 
-#: includes/Frontend/StepProcessor.php:115
+#: includes/Frontend/StepProcessor.php:107
 msgid "A folytatáshoz minden nyilatkozatot el kell fogadnia."
 msgstr "To continue, you must accept all declarations."
 
@@ -1458,19 +1527,19 @@ msgstr "Cannot be determined – requires manual review"
 msgid "Elállási nyilatkozat"
 msgstr "Withdrawal declaration"
 
-#: includes/Pdf/DownloadHandler.php:117
+#: includes/Pdf/DownloadHandler.php:81
 msgid "A dokumentum nem érhető el."
 msgstr "The document is not available."
 
-#: includes/Pdf/DownloadHandler.php:118
+#: includes/Pdf/DownloadHandler.php:82
 msgid "Hozzáférés megtagadva"
 msgstr "Access denied"
 
-#: includes/Plugin.php:180
+#: includes/Plugin.php:182
 msgid "Beállítások"
 msgstr "Settings"
 
-#: includes/Plugin.php:193
+#: includes/Plugin.php:195
 msgid "WooCommerce must be installed and active for this plugin to work."
 msgstr ""
 
@@ -1550,6 +1619,14 @@ msgstr "Withdrawal approved"
 msgid "Elállás lezárva"
 msgstr "Withdrawal closed"
 
+#. translators: %s: number of orders.
+#: includes/Woo/OrderStatusManager.php:87
+#, php-format
+msgid " <span class=\"count\">(%s)</span>"
+msgid_plural " <span class=\"count\">(%s)</span>"
+msgstr[0] " <span class=\"count\">(%s)</span>"
+msgstr[1] " <span class=\"count\">(%s)</span>"
+
 #: includes/Woo/OrderStatusManager.php:166
 msgid "Elállási ügy státusz-szinkron."
 msgstr "Withdrawal case status sync."
@@ -1563,13 +1640,13 @@ msgid "Nincs visszatérítendő összeg: minden tétel 0, vagy már vissza lett 
 msgstr "Nothing to refund: every line is 0 or has already been refunded."
 
 #. translators: %s: case number.
-#: includes/Woo/RefundCreator.php:52
+#: includes/Woo/RefundCreator.php:90
 #, php-format
 msgid "Elállás: %s"
 msgstr "Withdrawal: %s"
 
 #. translators: 1: refund amount, 2: refund ID.
-#: includes/Woo/RefundCreator.php:122
+#: includes/Woo/RefundCreator.php:147
 #, php-format
 msgid "Visszatérítés rögzítve a WooCommerce-ben: %1$s (#%2$d)."
 msgstr "Refund recorded in WooCommerce: %1$s (#%2$d)."

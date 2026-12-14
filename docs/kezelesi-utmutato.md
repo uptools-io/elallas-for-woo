@@ -56,6 +56,12 @@ A **WooCommerce → Elállás – beállítások** oldalon és a beüzemelő var
 - **Megerősítő gomb** – **„Elállás megerősítése"**.
 - **Megjelenítés** – Fiókom / rendelés részletei / rendelési e-mail. (A linket bárhová máshová a `[elallas_form]`/`[elallas_button]` shortcode-dal, a Gutenberg blokkal, az Elementor widgettel vagy egy menüponttal teheted ki.)
 - **Megjelenítési oldal** – a `[elallas_form]`-ot tartalmazó oldal.
+- **Automatikus lezárás** – „Ügy automatikus lezárása visszatérítéskor” (alap: ki). Ha egy
+  visszatérítés (a WooCommerce-ben, a fizetési szolgáltatónál, pl. kártyás visszatérítéskor, vagy
+  az ügy oldaláról) után az ügy teljesen vissza van térítve (lásd az ügylista Visszatérítés
+  oszlopát), a visszaigazolt vagy elfogadott, még nyitott ügy lezárul; az eseménynaplóban
+  rendszer-eseményként jelenik meg. A beérkezett, ellenőrzésre váró, elutasított és törölt
+  ügyekhez nem nyúl.
 
 ### Határidő
 - **Elállási határidő (nap)** – alap 14.
@@ -100,6 +106,9 @@ indokával). A jelölés az ügy-pillanatképben és az admin ügynézetben jele
 ### E-mailek
 - Vásárlói visszaigazoló (tartós adathordozó), admin értesítő, státusz-frissítés – külön
   ki/bekapcsolható; az admin értesítő címe megadható.
+- **PDF az admin értesítőben** – „Elállási nyilatkozat PDF csatolása az admin értesítőhöz” (alap:
+  ki). Az ügyhöz már elkészült nyilatkozatot csatolja; ha még nincs (pl. ki van kapcsolva a
+  vásárlói visszaigazolás), egyszer elkészíti. Csak bekapcsolt PDF-generálással működik.
 - **Vásárlói e-mail extra szöveg** – a visszaigazoló e-mail aljához fűzött szabad szöveg (pl.
   visszaküldési cím, ügyfélszolgálat). A tárgyat/fejlécet a WooCommerce → Beállítások → E-mailek
   alatt, a teljes sablont a témád `elallas-for-woo/` mappájában szabhatod testre.
@@ -143,8 +152,18 @@ PDF — token-védett linken **le is töltheti a saját elállási nyilatkozatá
 
 ## 6. Ügykezelés (WooCommerce → Elállási ügyek)
 
-- **Ügylista** – ügyszám, rendelés, vásárló, státusz, típus, beérkezés, határidő-státusz, tételek.
-  Szűrhető státusz/határidő/típus szerint és kereshető. Tömeges műveletek: státuszváltás, CSV export.
+- **Ügylista** – ügyszám, rendelés, vásárló, fizetési mód, státusz, típus, beérkezés,
+  határidő-státusz, tételek, visszatérítés. Szűrhető státusz/határidő/típus szerint és kereshető.
+  Tömeges műveletek: státuszváltás, CSV export, **nyilatkozatok letöltése (PDF / ZIP)**.
+  - **Visszatérítés oszlop** – az ügy tételei alapján: „Visszatérítve”, ha minden elállással
+    érintett (nem kizárt) tétel a teljes mennyiségben vissza lett térítve, vagy a teljes rendelés
+    vissza lett térítve; „Részben visszatérítve”, ha van az ügyhöz számító visszatérítés; különben
+    „Nincs visszatérítve”. A WooCommerce-ben vagy a fizetési szolgáltatónál indított
+    visszatérítés is számít, a rendelés másik ügyéhez rögzített nem.
+  - **Nyilatkozatok letöltése** – egy kijelölt ügynél az ügy legújabb nyilatkozata PDF-ként,
+    több ügynél ZIP-ben (`elallasi-nyilatkozatok-ÉÉÉÉ-HH-NN.zip`). A nyilatkozat nélküli ügyek
+    kimaradnak, és a ZIP-ben lévő `kihagyott-ugyek.txt` sorolja fel őket; ha egyik ügynek sincs
+    nyilatkozata, vagy a szerveren nincs PHP ZipArchive, hibaüzenet jelenik meg.
 - **Ügy részletei** – összefoglaló (a megadott visszatérítési bankszámlával, ha van),
   vásárlói nyilatkozat, **rendelés-pillanatkép** (a beküldéskori adatok, akkor is, ha a termék/ár
   később változik; a kizárt tételek „kizárt"-ként jelölve), **audit log** (ki, mikor, mit), admin
@@ -156,7 +175,8 @@ PDF — token-védett linken **le is töltheti a saját elállási nyilatkozatá
   előtöltve, részlegesnél 0 (45/2014. Korm. rendelet 23. §). A gomb csak rögzít: a pénzt a bolt
   utalja vissza, fizetési szolgáltatón keresztüli visszautalás nincs. Teljes visszatérítésnél a
   rendelés „Visszatérítve” lesz; az „Ügy lezárása” jelölővel az ügy is lezárul. Ugyanaz a tétel
-  ugyanabban az ügyben nem téríthető vissza kétszer. Számlázó bővítmény (Számlázz.hu, Billingo) a
+  ugyanabban az ügyben nem téríthető vissza kétszer. Bekapcsolt automatikus lezárásnál a teljes
+  visszatérítés után az ügy akkor is lezárul, ha a jelölőt nem pipálod be. Számlázó bővítmény (Számlázz.hu, Billingo) a
   saját beállítása szerint reagálhat a Woo-visszatérítésre (sztornó/helyesbítő számla).
 
 ### Ügy-státuszok
