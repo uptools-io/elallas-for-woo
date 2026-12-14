@@ -46,6 +46,7 @@ final class CasesListTable extends \WP_List_Table {
 			'case_number' => __( 'Ügyszám', 'elallas-for-woo' ),
 			'order'       => __( 'Rendelés', 'elallas-for-woo' ),
 			'customer'    => __( 'Vásárló', 'elallas-for-woo' ),
+			'payment'     => __( 'Fizetési mód', 'elallas-for-woo' ),
 			'status'      => __( 'Státusz', 'elallas-for-woo' ),
 			'type'        => __( 'Típus', 'elallas-for-woo' ),
 			'submitted'   => __( 'Beérkezett', 'elallas-for-woo' ),

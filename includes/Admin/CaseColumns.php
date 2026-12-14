@@ -61,6 +61,8 @@ final class CaseColumns {
 				return $case->customer_id > 0
 					? esc_html( '#' . $case->customer_id )
 					: esc_html__( 'Vendég', 'elallas-for-woo' );
+			case 'payment':
+				return OrderColumns::payment_method( $case );
 			case 'status':
 				return esc_html( $case->status_label() );
 			case 'type':
