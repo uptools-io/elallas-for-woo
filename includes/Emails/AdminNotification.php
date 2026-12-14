@@ -11,6 +11,9 @@ namespace LightweightPlugins\Elallas\Emails;
 
 use LightweightPlugins\Elallas\Options;
 use LightweightPlugins\Elallas\Database\CaseRepository;
+use LightweightPlugins\Elallas\Models\WithdrawalCase;
+use LightweightPlugins\Elallas\Pdf\DocumentFiles;
+use LightweightPlugins\Elallas\Support\Logger;
 
 /**
  * Sent to the shop admin when a withdrawal case is confirmed.
@@ -132,5 +135,43 @@ class AdminNotification extends \WC_Email {
 			'plain_text'    => $plain_text,
 			'email'         => $this,
 		];
+	}
+
+	/**
+	 * Attach the case's withdrawal statement when enabled.
+	 *
+	 * Uses the document the customer confirmation already generated (it is
+	 * sent first, see EmailManager::on_confirmed()). Only when the case has no
+	 * document yet — e.g. the customer e-mail is switched off — is one
+	 * generated, once, so the admin copy never goes out without it.
+	 *
+	 * @return array<int, string>
+	 */
+	public function get_attachments(): array {
+		$attachments = (array) parent::get_attachments();
+
+		if ( ! self::attach_enabled() || ! ( $this->object instanceof WithdrawalCase ) || $this->object->id <= 0 ) {
+			return $attachments;
+		}
+
+		$path = DocumentFiles::ensure_statement_path( $this->object->id );
+
+		if ( '' === $path ) {
+			Logger::warning( 'Az admin értesítőhöz nem csatolható elállási nyilatkozat.', [ 'case_id' => $this->object->id ] );
+			return $attachments;
+		}
+
+		$attachments[] = $path;
+
+		return $attachments;
+	}
+
+	/**
+	 * Whether the statement PDF should be attached (needs PDF generation on).
+	 *
+	 * @return bool
+	 */
+	public static function attach_enabled(): bool {
+		return (bool) Options::get( 'email_admin_attach_pdf' ) && (bool) Options::get( 'pdf_enabled' );
 	}
 }

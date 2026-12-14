@@ -45,6 +45,7 @@ final class TabEmails implements TabInterface {
 			'email_admin_enabled'    => 'bool',
 			'email_status_enabled'   => 'bool',
 			'email_admin_recipient'  => 'email_list',
+			'email_admin_attach_pdf' => 'bool',
 			'email_from_name'        => 'text',
 			'email_from_address'     => 'text',
 			'email_customer_extra'   => 'textarea',
@@ -67,6 +68,13 @@ final class TabEmails implements TabInterface {
 			<tr>
 				<th scope="row"><?php esc_html_e( 'Admin értesítés', 'elallas-for-woo' ); ?></th>
 				<td><?php $this->render_checkbox( 'email_admin_enabled', __( 'Értesítés az adminisztrátornak új elállásról', 'elallas-for-woo' ) ); ?></td>
+			</tr>
+			<tr>
+				<th scope="row"><?php esc_html_e( 'PDF az admin értesítőben', 'elallas-for-woo' ); ?></th>
+				<td>
+					<?php $this->render_checkbox( 'email_admin_attach_pdf', __( 'Elállási nyilatkozat PDF csatolása az admin értesítőhöz', 'elallas-for-woo' ) ); ?>
+					<p class="description"><?php esc_html_e( 'Az ügyhöz már elkészült nyilatkozatot csatolja (ha még nincs, egyszer elkészíti). Csak akkor működik, ha a Dokumentumok fülön be van kapcsolva a PDF generálása.', 'elallas-for-woo' ); ?></p>
+				</td>
 			</tr>
 			<tr>
 				<th scope="row"><?php esc_html_e( 'Státusz e-mail', 'elallas-for-woo' ); ?></th>

@@ -49,11 +49,11 @@ final class DownloadHandler {
 
 		$path = DocumentService::get_file_path( $document_id );
 
-		if ( '' === $path || ! $this->is_within_docs_dir( $path ) ) {
+		if ( '' === $path || ! DocumentFiles::is_within_docs_dir( $path ) ) {
 			$this->forbidden();
 		}
 
-		$this->stream( $path );
+		FileStreamer::send( $path, 'application/pdf', basename( $path ) );
 	}
 
 	/**
@@ -69,42 +69,6 @@ final class DownloadHandler {
 		}
 
 		return $document_id > 0 && DocumentService::verify( $document_id, $token );
-	}
-
-	/**
-	 * Whether a resolved path sits inside the protected docs directory.
-	 *
-	 * @param string $path Absolute file path.
-	 * @return bool
-	 */
-	private function is_within_docs_dir( string $path ): bool {
-		$upload = wp_upload_dir();
-		$dir    = trailingslashit( $upload['basedir'] ) . 'elallas-docs/';
-		$real   = realpath( $path );
-		$root   = realpath( $dir );
-
-		if ( false === $real || false === $root ) {
-			return false;
-		}
-
-		return 0 === strpos( $real, trailingslashit( $root ) );
-	}
-
-	/**
-	 * Stream the file as an attachment and exit.
-	 *
-	 * @param string $path Absolute file path.
-	 * @return void
-	 */
-	private function stream( string $path ): void {
-		nocache_headers();
-		header( 'Content-Type: application/pdf' );
-		header( 'Content-Disposition: attachment; filename="' . basename( $path ) . '"' );
-		header( 'Content-Length: ' . (string) filesize( $path ) );
-
-		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile
-		readfile( $path );
-		exit;
 	}
 
 	/**

@@ -23,8 +23,8 @@ use LightweightPlugins\Elallas\Woo\OrderAdapter;
  */
 final class DocumentService {
 
-	private const DOC_TYPE = 'withdrawal_statement';
-	private const DIR      = 'elallas-docs/';
+	public const DOC_TYPE = 'withdrawal_statement';
+	public const DIR      = 'elallas-docs/';
 
 	/**
 	 * Generate (and persist) a withdrawal-statement PDF for a case.

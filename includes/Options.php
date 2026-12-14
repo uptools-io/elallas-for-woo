@@ -77,6 +77,7 @@ final class Options {
 			'email_admin_enabled'        => true,
 			'email_status_enabled'       => true,
 			'email_admin_recipient'      => '',
+			'email_admin_attach_pdf'     => false, // Attach the case's statement PDF to the admin notification.
 			'email_from_name'            => '',
 			'email_from_address'         => '',
 			'email_customer_extra'       => '',
