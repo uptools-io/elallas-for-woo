@@ -63,6 +63,9 @@ final class Options {
 			'eligible_statuses'          => [ 'processing', 'completed' ],
 			'use_wc_statuses'            => false,
 
+			// Cases.
+			'auto_close_on_refund'       => false, // Close a fully refunded case automatically.
+
 			// Privacy.
 			'store_ip'                   => 'hash', // full|hash|off.
 			'store_user_agent'           => 'hash', // full|hash|off.

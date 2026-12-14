@@ -11,6 +11,7 @@ namespace LightweightPlugins\Elallas\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
 use LightweightPlugins\Elallas\Domain\RefundState;
+use LightweightPlugins\Elallas\Models\CaseStatus;
 
 /**
  * @covers \LightweightPlugins\Elallas\Domain\RefundState
@@ -150,5 +151,19 @@ final class RefundStateTest extends TestCase {
 		$this->assertSame( 'Visszatérítve', RefundState::label( RefundState::FULL ) );
 		$this->assertSame( 'Részben visszatérítve', RefundState::label( RefundState::PARTIAL ) );
 		$this->assertSame( 'Nincs visszatérítve', RefundState::label( RefundState::NONE ) );
+	}
+
+	public function test_closes_only_a_fully_refunded_standing_case(): void {
+		foreach ( [ CaseStatus::AUTO_CONFIRMED, CaseStatus::ACCEPTED, CaseStatus::AWAITING_RETURN, CaseStatus::GOODS_RECEIVED, CaseStatus::REFUND_PENDING ] as $status ) {
+			$this->assertTrue( RefundState::closes_case( $status, RefundState::FULL ), $status );
+			$this->assertFalse( RefundState::closes_case( $status, RefundState::PARTIAL ), $status );
+			$this->assertFalse( RefundState::closes_case( $status, RefundState::NONE ), $status );
+		}
+	}
+
+	public function test_never_closes_closed_rejected_cancelled_or_undecided_cases(): void {
+		foreach ( [ CaseStatus::CLOSED, CaseStatus::REJECTED, CaseStatus::CANCELLED, CaseStatus::RECEIVED, CaseStatus::MANUAL_REVIEW ] as $status ) {
+			$this->assertFalse( RefundState::closes_case( $status, RefundState::FULL ), $status );
+		}
 	}
 }

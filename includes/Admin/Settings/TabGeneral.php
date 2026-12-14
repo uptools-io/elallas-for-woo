@@ -48,6 +48,7 @@ final class TabGeneral implements TabInterface {
 			'display_order_details' => 'bool',
 			'display_order_email'   => 'bool',
 			'withdrawal_page_id'    => 'int',
+			'auto_close_on_refund'  => 'bool',
 			'logging_enabled'       => 'bool',
 		];
 	}
@@ -96,6 +97,13 @@ final class TabGeneral implements TabInterface {
 					<?php $this->render_checkbox( 'display_account', __( 'Fiók oldalon', 'elallas-for-woo' ) ); ?><br />
 					<?php $this->render_checkbox( 'display_order_details', __( 'Rendelés részleteinél', 'elallas-for-woo' ) ); ?><br />
 					<?php $this->render_checkbox( 'display_order_email', __( 'Rendelési e-mailben', 'elallas-for-woo' ) ); ?>
+				</td>
+			</tr>
+			<tr>
+				<th scope="row"><?php esc_html_e( 'Automatikus lezárás', 'elallas-for-woo' ); ?></th>
+				<td>
+					<?php $this->render_checkbox( 'auto_close_on_refund', __( 'Ügy automatikus lezárása visszatérítéskor', 'elallas-for-woo' ) ); ?>
+					<p class="description"><?php esc_html_e( 'Ha a rendelést a WooCommerce-ben vagy a fizetési szolgáltatónál (pl. kártyás fizetésnél) visszatérítik, és ezzel az ügy minden tétele vissza van térítve, az ügy lezárt állapotba kerül. Csak a visszaigazolt vagy elfogadott, még nyitott ügyeket zárja le; az elutasított, törölt és ellenőrzésre váró ügyekhez nem nyúl.', 'elallas-for-woo' ); ?></p>
 				</td>
 			</tr>
 			<tr>

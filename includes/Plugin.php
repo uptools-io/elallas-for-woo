@@ -17,6 +17,7 @@ use LightweightPlugins\Elallas\Frontend\MyAccountEndpoint;
 use LightweightPlugins\Elallas\Frontend\Assets;
 use LightweightPlugins\Elallas\Woo\Hooks as WooHooks;
 use LightweightPlugins\Elallas\Woo\OrderStatusManager;
+use LightweightPlugins\Elallas\Woo\RefundAutoClose;
 use LightweightPlugins\Elallas\Emails\EmailManager;
 use LightweightPlugins\Elallas\Pdf\DownloadHandler;
 use LightweightPlugins\Elallas\Api\RestController;
@@ -116,6 +117,7 @@ final class Plugin {
 		new RestController();
 		new BlockRegistrar();
 		new RetentionCleaner();
+		new RefundAutoClose();
 	}
 
 	/**

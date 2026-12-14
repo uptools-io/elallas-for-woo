@@ -45,17 +45,7 @@ final class RefundCreator {
 			return new \WP_Error( 'elallas_refund_empty', __( 'Nincs visszatérítendő összeg: minden tétel 0, vagy már vissza lett térítve.', 'elallas-for-woo' ) );
 		}
 
-		$refund = wc_create_refund(
-			[
-				'amount'         => $result['amount'],
-				/* translators: %s: case number. */
-				'reason'         => sprintf( __( 'Elállás: %s', 'elallas-for-woo' ), $case->case_number ),
-				'order_id'       => $order->get_id(),
-				'line_items'     => $result['line_items'],
-				'refund_payment' => false,
-				'restock_items'  => false,
-			]
-		);
+		$refund = self::record( $case, $order, $result );
 
 		if ( is_wp_error( $refund ) ) {
 			return $refund;
@@ -71,7 +61,42 @@ final class RefundCreator {
 			( new CaseService() )->change_status( $case->id, CaseStatus::CLOSED, $actor_id );
 		}
 
+		// Setting-gated; skips a case the admin has just closed above.
+		RefundAutoClose::close_refunded_cases( $order->get_id() );
+
 		return $refund->get_id();
+	}
+
+	/**
+	 * Create the WooCommerce refund record (no gateway call).
+	 *
+	 * The auto-close listener is suspended meanwhile: create() closes the
+	 * case itself once the case tag and the refund event are saved, so the
+	 * case log reads refund, then close, and the close is logged once.
+	 *
+	 * @param WithdrawalCase       $case   Case.
+	 * @param \WC_Order            $order  Order.
+	 * @param array<string, mixed> $result Calculator result.
+	 * @return \WC_Order_Refund|\WP_Error
+	 */
+	private static function record( WithdrawalCase $case, \WC_Order $order, array $result ): \WC_Order_Refund|\WP_Error {
+		RefundAutoClose::suspend();
+
+		try {
+			return wc_create_refund(
+				[
+					'amount'         => $result['amount'],
+					/* translators: %s: case number. */
+					'reason'         => sprintf( __( 'Elállás: %s', 'elallas-for-woo' ), $case->case_number ),
+					'order_id'       => $order->get_id(),
+					'line_items'     => $result['line_items'],
+					'refund_payment' => false,
+					'restock_items'  => false,
+				]
+			);
+		} finally {
+			RefundAutoClose::resume();
+		}
 	}
 
 	/**

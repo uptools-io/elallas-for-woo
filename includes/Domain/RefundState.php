@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace LightweightPlugins\Elallas\Domain;
 
+use LightweightPlugins\Elallas\Models\CaseStatus;
+
 /**
  * Pure refund-state decision on the case's own items.
  *
@@ -106,5 +108,30 @@ final class RefundState {
 		];
 
 		return $labels[ $state ] ?? $state;
+	}
+
+	/**
+	 * Whether a refund in this state should close a case in this status.
+	 *
+	 * Only a fully refunded case whose withdrawal stands (confirmed, accepted
+	 * or later, not yet closed) is closed; received, manual-review, rejected
+	 * and cancelled cases are left for the merchant.
+	 *
+	 * @param string $status Case status.
+	 * @param string $state  Refund state.
+	 * @return bool
+	 */
+	public static function closes_case( string $status, string $state ): bool {
+		return self::FULL === $state && self::is_closable_status( $status );
+	}
+
+	/**
+	 * Whether a case in this status may be closed automatically on refund.
+	 *
+	 * @param string $status Case status.
+	 * @return bool
+	 */
+	public static function is_closable_status( string $status ): bool {
+		return CaseStatus::CLOSED !== $status && CaseStatus::allows_refund( $status );
 	}
 }
