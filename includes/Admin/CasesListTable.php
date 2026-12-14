@@ -102,13 +102,18 @@ final class CasesListTable extends \WP_List_Table {
 	 * @return array<string, string>
 	 */
 	public function get_bulk_actions(): array {
-		return [
+		$actions = [
 			'mark_review'   => __( 'Manuális ellenőrzésre', 'elallas-for-woo' ),
 			'mark_accepted' => __( 'Elfogadás', 'elallas-for-woo' ),
 			'mark_rejected' => __( 'Elutasítás', 'elallas-for-woo' ),
 			'mark_closed'   => __( 'Lezárás', 'elallas-for-woo' ),
 			'delete'        => __( 'Törlés', 'elallas-for-woo' ),
 		];
+
+		// Handled on page load, before output (BulkStatementDownload::maybe_handle()).
+		$actions[ BulkStatementDownload::ACTION ] = __( 'Nyilatkozatok letöltése (PDF / ZIP)', 'elallas-for-woo' );
+
+		return $actions;
 	}
 
 	/**

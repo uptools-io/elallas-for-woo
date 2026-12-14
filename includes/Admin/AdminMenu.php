@@ -37,7 +37,7 @@ final class AdminMenu {
 	 * @return void
 	 */
 	public function register(): void {
-		add_submenu_page(
+		$cases_hook = add_submenu_page(
 			'woocommerce',
 			__( 'Elállási ügyek', 'elallas-for-woo' ),
 			__( 'Elállási ügyek', 'elallas-for-woo' ),
@@ -45,6 +45,7 @@ final class AdminMenu {
 			self::SLUG,
 			[ $this, 'render_cases' ]
 		);
+		BulkStatementDownload::register( (string) $cases_hook );
 
 		add_submenu_page(
 			'woocommerce',
@@ -100,6 +101,7 @@ final class AdminMenu {
 		<div class="wrap">
 			<h1 class="wp-heading-inline"><?php esc_html_e( 'Elállási ügyek', 'elallas-for-woo' ); ?></h1>
 			<hr class="wp-header-end" />
+			<?php BulkStatementDownload::render_notice(); ?>
 			<form method="get">
 				<input type="hidden" name="page" value="<?php echo esc_attr( self::SLUG ); ?>" />
 				<?php
