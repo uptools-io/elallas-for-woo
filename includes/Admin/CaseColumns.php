@@ -73,6 +73,8 @@ final class CaseColumns {
 				return esc_html( $case->deadline_label() );
 			case 'items':
 				return (string) count( CaseItemRepository::for_case( $case->id ) );
+			case 'refund':
+				return OrderColumns::refund( $case );
 			case 'last_event':
 				return self::last_event( $case->id );
 			default:

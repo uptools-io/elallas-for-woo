@@ -52,6 +52,7 @@ final class CasesListTable extends \WP_List_Table {
 			'submitted'   => __( 'Beérkezett', 'elallas-for-woo' ),
 			'deadline'    => __( 'Határidő', 'elallas-for-woo' ),
 			'items'       => __( 'Tételek', 'elallas-for-woo' ),
+			'refund'      => __( 'Visszatérítés', 'elallas-for-woo' ),
 			'last_event'  => __( 'Utolsó esemény', 'elallas-for-woo' ),
 		];
 	}

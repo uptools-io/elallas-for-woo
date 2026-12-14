@@ -9,7 +9,9 @@ declare(strict_types=1);
 
 namespace LightweightPlugins\Elallas\Admin;
 
+use LightweightPlugins\Elallas\Domain\RefundState;
 use LightweightPlugins\Elallas\Models\WithdrawalCase;
+use LightweightPlugins\Elallas\Woo\CaseRefundStatus;
 use LightweightPlugins\Elallas\Woo\OrderAdapter;
 
 /**
@@ -37,6 +39,35 @@ final class OrderColumns {
 		$title = null !== $order ? trim( (string) $order->get_payment_method_title() ) : '';
 
 		return '' !== $title ? esc_html( $title ) : '&mdash;';
+	}
+
+	/**
+	 * Refund state of the case's items (see RefundState for the rules).
+	 *
+	 * @param WithdrawalCase $case Case row.
+	 * @return string
+	 */
+	public static function refund( WithdrawalCase $case ): string {
+		$order = self::order( $case->order_id );
+
+		if ( null === $order ) {
+			return '&mdash;';
+		}
+
+		return sprintf(
+			'<span title="%s">%s</span>',
+			esc_attr( self::refund_help() ),
+			esc_html( RefundState::label( CaseRefundStatus::for_case( $case, $order ) ) )
+		);
+	}
+
+	/**
+	 * Tooltip explaining the refund column.
+	 *
+	 * @return string
+	 */
+	public static function refund_help(): string {
+		return __( 'Az ügy tételei alapján: visszatérítve, ha minden elállással érintett (nem kizárt) tétel a teljes mennyiségben vissza lett térítve, vagy a teljes rendelés vissza lett térítve. A rendelés más ügyéhez rögzített visszatérítés nem számít bele.', 'elallas-for-woo' );
 	}
 
 	/**
